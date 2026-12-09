@@ -100,3 +100,10 @@ if (videoTriggers.length) {
     videoModal.open(trigger);
   }));
 }
+
+document.querySelectorAll('[data-temporal-until]').forEach((element) => {
+  const until = new Date(element.getAttribute('data-temporal-until'));
+  if (!Number.isNaN(until.getTime()) && Date.now() >= until.getTime()) {
+    element.hidden = true;
+  }
+});

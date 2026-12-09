@@ -1,6 +1,22 @@
+.cv-proposal .cv-hero { padding-block: 46px; }
+.cv-proposal .cv-hero-grid { grid-template-columns: minmax(0, 1fr) 260px; gap: 50px; }
+.cv-proposal .cv-hero h1 { margin-bottom: 16px; font-size: 4rem; line-height: 1; overflow-wrap: normal; }
+.cv-proposal .cv-lead { font-size: 1.0625rem; }
+.cv-proposal .cv-hero .hero-actions { margin-top: 20px; }
+.cv-proposal .proof-strip div { min-height: 84px; padding: 14px 18px; }
 .cv-proposal .layout {
   grid-template-columns: 235px minmax(0, 1fr);
+  gap: 45px;
+  padding-block: 46px 58px;
 }
+.cv-proposal .content-section { padding-bottom: 44px; }
+.cv-proposal .section-heading { gap: 24px; margin-bottom: 20px; }
+.cv-proposal .section-heading h2 { font-size: 2.125rem; line-height: 1.13; }
+.cv-proposal .section-heading .eyebrow { margin-bottom: 8px; }
+.cv-proposal .timeline-item, .cv-proposal .record, .cv-proposal .teaching-item { padding-block: 17px; }
+.cv-proposal .case-link, .cv-proposal .competency-block, .cv-proposal #proyectos .evidence { min-height: 0; padding: 20px; }
+.cv-proposal .case-link h3 { margin-top: 16px; }
+.cv-proposal .competency-block > span { margin-bottom: 13px; }
 
 .cv-proposal .toc > strong {
   margin-bottom: 22px;
@@ -110,62 +126,52 @@
   min-height: 0;
 }
 
-.cv-proposal .evidence-featured-publication {
-  grid-column: 1 / -1;
-  min-height: 0;
-  padding: 34px;
-  border-left: 4px solid var(--red);
+.cv-proposal .pub-heading { display: block; max-width: 740px; }
+.pub-heading > p { margin-top: 8px; }
+.pub-feature {
+  padding: 21px 24px;
+  border-left: 3px solid var(--red);
+  background: #171717;
+  scroll-margin-top: 94px;
 }
-
-.cv-proposal .evidence-featured-publication.publication-secondary {
-  border-left: 1px solid var(--line);
-}
-
-.cv-proposal .featured-publication-copy {
+.pub-label { margin-bottom: 7px; color: #ff9b98; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; }
+.pub-feature h3 { max-width: 750px; margin: 0 0 9px; font-size: 1.5rem; line-height: 1.26; }
+.pub-ref, .pub-summary, .pub-details { color: #c3c8ce; font-size: 0.875rem; }
+.pub-ref { margin: 0 0 10px; }
+.pub-summary { margin: 0; }
+.pub-actions { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 8px; }
+.pub-feature .pub-actions { margin-top: 12px; }
+.pub-group-title { margin: 22px 0 8px; font-size: 1rem; }
+.pub-list { border-top: 1px solid var(--line); }
+.pub-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.88fr);
-  gap: 64px;
-  align-items: start;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 94px;
 }
-
-.cv-proposal .evidence-featured-publication h3 {
-  max-width: 720px;
-  margin-top: 24px;
-  font-size: clamp(1.45rem, 2.4vw, 2.15rem);
-  line-height: 1.08;
+.pub-row h4, .pub-activity h4 { margin: 0; font-size: 1rem; line-height: 1.37; }
+.pub-meta { margin: 1px 0 0; color: #b9bfc6; font-size: 0.8125rem; }
+.pub-details { margin-top: 7px; }
+.pub-details summary { width: fit-content; color: #d4d7db; font-size: 0.8125rem; cursor: pointer; }
+.pub-details p { margin: 8px 0 0; }
+.pub-details a { text-decoration: underline; }
+.pub-editorial {
+  margin-top: 30px;
+  padding: 18px 22px 10px;
+  border-top: 1px solid #444;
+  background: #171717;
 }
+.pub-editorial > h3 { margin: 0 0 10px; font-size: 1.15rem; line-height: 1.25; }
+.pub-activities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.pub-activity { padding-block: 11px; }
+.pub-activity + .pub-activity { border-left: 1px solid var(--line); padding-left: 20px; }
+#investigacion .section-followup { margin-top: 13px; }
 
-.cv-proposal .evidence-featured-publication .publication-context {
-  margin: 20px 0 0;
-  color: #c7cbd0;
-  font-size: 0.88rem;
-  line-height: 1.65;
-}
-
-.cv-proposal .evidence-featured-publication cite {
-  color: #fff;
-}
-
-.cv-proposal .featured-publication-details {
-  padding-top: 48px;
-}
-
-.cv-proposal .publication-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 24px;
-  margin-top: 22px;
-}
-
-.cv-proposal .evidence .publication-card-context {
-  margin-top: 14px;
-  color: #c7cbd0;
-  font-size: 0.78rem;
-  line-height: 1.55;
-}
-
-.cv-proposal .evidence .publication-card-context cite {
-  color: #fff;
+@media (min-width: 921px) and (max-width: 1100px) {
+  .cv-proposal .layout { grid-template-columns: 190px minmax(0, 1fr); gap: 30px; }
+  .cv-proposal .section-heading { grid-template-columns: 1fr; gap: 8px; }
 }
 
 @media (max-width: 920px) {
@@ -176,18 +182,16 @@
 
   .cv-proposal .layout {
     grid-template-columns: 1fr;
-    padding-top: 42px;
+    gap: 0;
+    padding-top: 32px;
   }
 
-  .cv-proposal .featured-publication-copy {
+  .cv-proposal .cv-hero-grid {
     grid-template-columns: 1fr;
     gap: 24px;
   }
 
-  .cv-proposal .featured-publication-details {
-    padding-top: 0;
-  }
-
+  .cv-proposal .cv-hero .portrait { width: min(220px, 100%); }
 }
 
 @media (max-width: 720px) {
@@ -195,13 +199,27 @@
     grid-column: auto;
   }
 
-  .cv-proposal .evidence-featured-publication {
-    padding: 24px 20px;
-  }
+  .cv-proposal .cv-hero { padding-block: 29px; }
+  .cv-proposal .cv-hero h1 { font-size: 2.5rem; }
+  .cv-proposal .section-heading { gap: 8px; }
+  .cv-proposal .section-heading h2 { font-size: 1.6875rem; }
+  .cv-proposal .content-section { padding-bottom: 34px; }
+  .pub-feature { padding: 16px; }
+  .pub-feature h3 { font-size: 1.25rem; }
+  .pub-row { grid-template-columns: 1fr; gap: 3px; }
+  .pub-row h4, .pub-activity h4 { font-size: 0.9375rem; }
+  .pub-editorial { padding: 15px 16px 8px; }
+  .pub-activities { grid-template-columns: 1fr; gap: 0; }
+  .pub-activity + .pub-activity { border-top: 1px solid var(--line); border-left: 0; padding-left: 0; }
 }
 
 @media print {
   .mobile-toc-wrap {
     display: none !important;
   }
+  .cv-proposal .layout { padding-block: 20px; }
+  .cv-proposal .content-section { padding-bottom: 30px; }
+  .pub-feature, .pub-editorial { background: #f5f5f5; }
+  .pub-label, .pub-ref, .pub-summary, .pub-meta, .pub-details, .pub-details summary { color: #333; }
+  .pub-row, .pub-list { border-color: #ddd; }
 }

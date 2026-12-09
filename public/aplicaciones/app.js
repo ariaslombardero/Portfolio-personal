@@ -30,9 +30,11 @@ const projects = [
     kind: 'Aplicación operativa',
     category: 'ia-integrada',
     signal: 'IA integrada',
-    description: 'Analiza convocatorias nacionales y europeas y genera una ficha estructurada con requisitos, plazos, cuantías y criterios de participación.',
+    description: 'Genera fichas de convocatorias con requisitos, plazos y cuantías. Permite contrastar los datos con la BDNS y consultar las citas en los documentos originales.',
     audience: 'Unidades de proyectos y subvenciones',
-    image: '/img/apps/analizador-ayudas.jpg',
+    image: '/img/apps/analizador-ayudas-ficha.webp',
+    imageAlt: 'Ficha de una convocatoria con el documento original abierto en el visor',
+    showFullImage: true,
     app: 'https://subvenciones-ia.vercel.app/',
     code: 'https://github.com/ariaslombardero/Analizador-de-ayudas-y-subvenciones',
   },
@@ -56,7 +58,9 @@ const projects = [
     signal: 'Formación sobre IA',
     description: 'Aventura gráfica para comprender los niveles de riesgo del Reglamento de IA mediante narrativa y resolución de problemas.',
     audience: 'Formación en cumplimiento de IA',
-    image: '/img/apps/AI-challenge.jpg',
+    image: '/img/apps/ai-island-challenge-inicio.webp',
+    imageAlt: 'Pantalla de inicio de la aventura The AI Island Challenge',
+    showFullImage: true,
     app: 'https://islandchallengeai.vercel.app/',
     code: 'https://github.com/ariaslombardero/The-AI-island-challenge',
   },
@@ -88,12 +92,15 @@ const projects = [
   {
     repo: 'Calculadora-LCSP-Lugo',
     title: 'Calculadora LCSP',
-    kind: 'Prototipo funcional',
+    kind: 'Aplicación operativa',
     category: 'automatizacion',
     signal: 'Automatización pública',
-    description: 'Herramienta de apoyo para consultar umbrales, procedimientos y referencias de la contratación pública local.',
+    description: 'Calcula vencimientos de contratación pública con el calendario de los municipios de Lugo y muestra cómo se ha hecho el cómputo, con referencias normativas.',
     audience: 'Personal de contratación pública',
-    image: '/img/apps/calculadora-lcsp.jpg',
+    image: '/img/apps/calculadora-lcsp-inicio.webp',
+    imageAlt: 'Pantalla de inicio de la calculadora con el modo de cómputo, el municipio y los datos del expediente',
+    showFullImage: true,
+    app: 'https://calculadoralcsplugo.vercel.app/',
     code: 'https://github.com/ariaslombardero/Calculadora-LCSP-Lugo',
   },
 ];
@@ -123,7 +130,7 @@ function render() {
 
   list.innerHTML = visible.map((project) => `
     <article class="project" data-repo="${project.repo}">
-      <div class="project-media"><img src="${project.image}" alt="Vista de ${project.title}" loading="lazy"></div>
+      <div class="project-media${project.showFullImage ? ' project-media-full' : ''}"><img src="${project.image}" alt="${project.imageAlt ?? `Vista de ${project.title}`}" loading="lazy"></div>
       <div class="project-copy">
         <div>
           <p class="project-kicker">${project.kind}</p>

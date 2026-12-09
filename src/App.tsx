@@ -55,8 +55,8 @@ const projects = [
   {
     title: 'Analizador de ayudas y subvenciones',
     type: 'Aplicación con IA integrada',
-    description: 'Analiza convocatorias nacionales y europeas y genera una ficha estructurada con requisitos, plazos, cuantías y criterios de participación.',
-    image: '/img/apps/analizador-ayudas.jpg',
+    description: 'Genera fichas de convocatorias con requisitos, plazos y cuantías. Permite contrastar los datos con la BDNS y consultar las citas en los documentos originales.',
+    image: '/img/apps/analizador-ayudas-ficha.webp',
     actions: [
       {label: 'Abrir', href: 'https://subvenciones-ia.vercel.app/'},
       {label: 'Código', href: 'https://github.com/ariaslombardero/Analizador-de-ayudas-y-subvenciones', code: true},
@@ -76,12 +76,21 @@ const projects = [
 
 const talks = [
   {
+    title: 'I Congreso Nacional de Innovación Local',
+    intervention: 'MencIA, primer premio en la categoría de entidades locales de más de 50.000 habitantes.',
+    meta: 'Santiago de Compostela · 3–4 de diciembre de 2026',
+    image: '/img/congresos/innovacion-local-2026-premio.webp',
+    badge: 'Primer premio · Innovación Local 2026',
+    href: '/congresos-webinars.html#innovacion-local-2026',
+    actionLabel: 'Ver ficha en Congresos',
+  },
+  {
     title: 'II Congreso Nacional SAM',
     intervention: 'MencIA: asistencia algorítmica a los municipios desde un catálogo provincial de IA soberana',
     meta: 'Granada · septiembre de 2026',
     image: '/img/congresos/sam-2026-premio.webp',
     badge: 'Premio SAM 2026 · Mejor Idea a Futuro',
-    href: 'https://www.youtube.com/watch?v=gk-tJe0W1l0',
+    href: 'https://www.youtube.com/watch?v=gk-tJe0W1l0&t=1365s',
     actionLabel: 'Ver intervención',
   },
   {
@@ -91,14 +100,6 @@ const talks = [
     image: '/img/congresos/cajasiete-webinar.jpg',
     badge: 'Webinar',
     href: 'https://www.youtube.com/watch?v=y8wg32D9lY8&t=3608s',
-  },
-  {
-    title: 'II Congreso Foro GRC',
-    intervention: 'Un modelo integral de gobierno, riesgo y cumplimiento para la IA pública',
-    meta: 'Asociación Española para la Calidad · febrero de 2026',
-    image: '/img/congresos/foro-grc.jpg',
-    badge: 'Mejor comunicación',
-    href: 'https://es.slideshare.net/slideshow/mencia-soberania-tecnologica-realista-un-modelo-integral-de-gobierno-riesgo-y-cumplimiento-para-la-ia-en-el-sector-publico/286504633',
   },
 ];
 
@@ -227,7 +228,7 @@ function App() {
           <div className="hero-proof" aria-label="Credenciales principales">
             <div><strong>15+</strong><span>Años en Administración local</span></div>
             <div><strong>88 h</strong><span>Formación reciente impartida</span></div>
-            <div><strong>3</strong><span>Premios profesionales en 2026</span></div>
+            <div><strong>4</strong><span>Reconocimientos vinculados a MencIA en 2026</span></div>
             <div><strong>AEPD</strong><span>Evaluador de su revista especializada</span></div>
           </div>
         </section>
@@ -274,9 +275,9 @@ function App() {
 
         <section className="section credentials" aria-label="Credenciales seleccionadas">
           <div className="section-inner credential-row">
+            <a href="/cv.html#premio-innovacion-local-2026"><Award size={21} /><span>Primer premio · Innovación Local 2026</span><ArrowRight size={16} /></a>
             <a href="/cv.html#premio-sam"><Award size={21} /><span>Premio SAM 2026 · Mejor Idea a Futuro</span><ArrowRight size={16} /></a>
             <a href="/cv.html#premio-juan-raya"><Award size={21} /><span>Premio Juan Raya Gómez 2026</span><ArrowRight size={16} /></a>
-            <a href="/cv.html#premio-foro-grc"><Award size={21} /><span>Mejor comunicación · II Foro GRC</span><ArrowRight size={16} /></a>
             <a href="/cv.html#publicacion-reciente"><BookOpen size={21} /><span>Última publicación · Soberanía arquitectónica e IA · AEPD</span><ArrowRight size={16} /></a>
           </div>
         </section>
@@ -326,7 +327,11 @@ function App() {
                     <p>{talk.meta}</p>
                     <h3>{talk.title}</h3>
                     <p className="talk-title">{talk.intervention}</p>
-                    <a href={talk.href} target="_blank" rel="noreferrer">{talk.actionLabel ?? (talk.badge === 'Webinar' ? 'Ver webinar' : 'Ver presentación')} <ExternalLink size={15} /></a>
+                    {talk.href.startsWith('/') ? (
+                      <a href={talk.href}>{talk.actionLabel} <ArrowRight size={15} /></a>
+                    ) : (
+                      <a href={talk.href} target="_blank" rel="noreferrer">{talk.actionLabel ?? 'Ver webinar'} <ExternalLink size={15} /></a>
+                    )}
                   </div>
                 </article>
               ))}
