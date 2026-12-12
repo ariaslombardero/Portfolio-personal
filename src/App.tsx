@@ -127,8 +127,7 @@ const areas = [
   },
 ];
 
-const NOVAGOB_FINALISTS_URL = 'https://premios.novagob.org/finalistas-2026';
-const showNovaGobCallout = Date.now() < new Date('2026-12-11T00:00:00+01:00').getTime();
+const NOVAGOB_WINNERS_URL = 'https://premios.novagob.org/ganadores-2026';
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -233,26 +232,21 @@ function App() {
           </div>
         </section>
 
-        {showNovaGobCallout && (
-          <section className="novagob-callout" aria-label="Finalistas de los Premios NovaGob 2026">
-            <div className="section-inner novagob-callout-inner">
-              <div className="novagob-callout-copy">
-                <img className="novagob-callout-image" src="/img/reconocimientos/novagob-finalista-2026.jpg?v=20260929" alt="Tarjeta oficial de la candidatura situada entre los dos últimos finalistas de los Premios NovaGob 2026, categoría Persona Innovadora del Año" loading="lazy" />
-                <div>
-                  <p className="kicker dark-kicker">Premios NovaGob 2026 · votación cerrada</p>
-                  <h2>Entre los dos finalistas a Persona Innovadora del Año</h2>
-                  <p>Mi candidatura ha quedado entre las dos últimas finalistas por llevar la innovación a la práctica en la Administración pública y compartir lo aprendido: inteligencia artificial aplicada a la gestión local, herramientas en abierto, formación de empleados públicos y divulgación a través de publicaciones y congresos.</p>
-                </div>
-              </div>
-              <div className="novagob-callout-action">
-                <span>El ganador se conocerá en la gala del 10 de diciembre.</span>
-                <a className="button novagob-button" href={NOVAGOB_FINALISTS_URL} target="_blank" rel="noreferrer" aria-label="Ver finalistas de los Premios NovaGob 2026">
-                  Ver finalistas <ExternalLink size={17} />
-                </a>
-              </div>
+        <section className="novagob-callout" aria-labelledby="novagob-title">
+          <div className="section-inner novagob-callout-inner">
+            <div className="novagob-callout-heading">
+              <p className="kicker">Premios NovaGob Excelencia 2026</p>
+              <h2 id="novagob-title">Persona Innovadora del Año</h2>
             </div>
-          </section>
-        )}
+            <img className="novagob-callout-image" src="/img/reconocimientos/novagob-2026-ganador.webp" width={720} height={720} alt="Tarjeta oficial de NovaGob: Jose Antonio Arias Lombardero, ganador en la categoría Persona Innovadora del Año" loading="lazy" />
+            <div className="novagob-callout-copy">
+              <p>He recibido este reconocimiento por una trayectoria dedicada a llevar la innovación a la práctica en la Administración local y a compartir lo aprendido: inteligencia artificial aplicada a la gestión pública, herramientas en abierto, formación y divulgación.</p>
+              <a className="button novagob-button" href={NOVAGOB_WINNERS_URL} target="_blank" rel="noreferrer">
+                Ver el resultado oficial <ExternalLink size={17} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </section>
 
         <section className="section light" id="ambitos">
           <div className="section-inner">
