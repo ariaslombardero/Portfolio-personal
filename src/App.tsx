@@ -31,10 +31,30 @@ function SlideShareMark() {
 
 const projects = [
   {
+    title: 'Guías AESIA 4.0',
+    description: 'Plataforma para trabajar las guías prácticas de la AESIA sobre inteligencia artificial mediante contenidos, cuestionarios, seguimiento y gamificación.',
+    image: '/img/apps/guias-aesia.jpg',
+    demo: '/assets/demos/aesia.mp4',
+    actions: [
+      {label: 'Abrir', href: 'https://guiasaesia.vercel.app/'},
+      {label: 'Código', href: 'https://github.com/ariaslombardero/Guias-AESIA-4.0', code: true},
+    ],
+  },
+  {
+    title: 'Analizador de ayudas y subvenciones',
+    description: 'Genera fichas de convocatorias con requisitos, plazos y cuantías. Permite contrastar los datos con la BDNS y consultar las citas en los documentos originales.',
+    image: '/img/apps/analizador-ayudas-ficha.webp',
+    demo: '/assets/demos/analizador.mp4',
+    actions: [
+      {label: 'Abrir', href: 'https://subvenciones-ia.vercel.app/'},
+      {label: 'Código', href: 'https://github.com/ariaslombardero/Analizador-de-ayudas-y-subvenciones', code: true},
+    ],
+  },
+  {
     title: 'Oasis Madrid',
-    type: 'Datos públicos y servicio ciudadano',
     description: 'Navegador de confort térmico y rutas saludables diseñado con datos abiertos, criterios de accesibilidad y privacidad.',
     image: '/img/apps/oasis-madrid.png',
+    demo: '/assets/demos/oasis.mp4',
     actions: [
       {label: 'Ver caso', href: '/casos/oasis-madrid.html'},
       {label: 'Abrir', href: 'https://oasismadrid.vercel.app/'},
@@ -43,33 +63,13 @@ const projects = [
     ],
   },
   {
-    title: 'Guías AESIA 4.0',
-    type: 'Recurso educativo sobre IA',
-    description: 'Plataforma para trabajar las guías prácticas de la AESIA sobre inteligencia artificial mediante contenidos, cuestionarios, seguimiento y gamificación.',
-    image: '/img/apps/guias-aesia.jpg',
+    title: 'Calculadora LCSP',
+    description: 'Calcula plazos de contratación pública con el calendario de cada municipio de Lugo. Explica el cómputo y muestra las referencias normativas.',
+    image: '/img/apps/calculadora-lcsp-inicio.webp',
+    demo: '/assets/demos/lcsp.mp4',
     actions: [
-      {label: 'Abrir', href: 'https://guiasaesia.vercel.app/'},
-      {label: 'Código', href: 'https://github.com/ariaslombardero/Guias-AESIA-4.0', code: true},
-    ],
-  },
-  {
-    title: 'Analizador de ayudas y subvenciones',
-    type: 'Aplicación con IA integrada',
-    description: 'Genera fichas de convocatorias con requisitos, plazos y cuantías. Permite contrastar los datos con la BDNS y consultar las citas en los documentos originales.',
-    image: '/img/apps/analizador-ayudas-ficha.webp',
-    actions: [
-      {label: 'Abrir', href: 'https://subvenciones-ia.vercel.app/'},
-      {label: 'Código', href: 'https://github.com/ariaslombardero/Analizador-de-ayudas-y-subvenciones', code: true},
-    ],
-  },
-  {
-    title: 'Asistente de notas de prensa',
-    type: 'Prototipo con IA integrada',
-    description: 'Prepara borradores de notas de prensa y contenidos para redes sociales a partir de información institucional estructurada.',
-    image: '/img/apps/asistente-notas.jpg',
-    actions: [
-      {label: 'Abrir', href: 'https://notasprensa.vercel.app/'},
-      {label: 'Código', href: 'https://github.com/ariaslombardero/Asistente-notas-de-prensa', code: true},
+      {label: 'Abrir', href: 'https://calculadoralcsplugo.vercel.app/'},
+      {label: 'Código', href: 'https://github.com/ariaslombardero/Calculadora-LCSP-Lugo', code: true},
     ],
   },
 ];
@@ -130,14 +130,20 @@ const areas = [
 const NOVAGOB_WINNERS_URL = 'https://premios.novagob.org/ganadores-2026';
 
 function App() {
+  const [preview, setPreview] = useState<string | null>(null);
+  const [trivial, setTrivial] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [videoOpen, setVideoOpen] = useState(false);
+  const [videoOpen, setVideoOpen] = useState<'profile' | 'mencia' | null>(null);
+  const menciaTriggerRef = useRef<HTMLButtonElement>(null);
+  const isMencia = videoOpen === 'mencia';
+  const videoTitle = isMencia ? 'MencIA. Un viaje a 2030' : 'Jose Antonio Arias Lombardero';
   const videoTriggerRef = useRef<HTMLButtonElement>(null);
   const videoCloseRef = useRef<HTMLButtonElement>(null);
 
   const closeVideo = () => {
-    setVideoOpen(false);
-    window.setTimeout(() => videoTriggerRef.current?.focus(), 0);
+    setVideoOpen(null);
+    const trigger = isMencia ? menciaTriggerRef : videoTriggerRef;
+    window.setTimeout(() => trigger.current?.focus(), 0);
   };
 
   useEffect(() => {
@@ -171,14 +177,27 @@ function App() {
     const scrollToHash = () => {
       const targetId = decodeURIComponent(window.location.hash.slice(1));
       if (!targetId) return;
-      document.getElementById(targetId)?.scrollIntoView({block: 'start'});
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      const top = targetId === 'contacto'
+        ? document.documentElement.scrollHeight
+        : target.getBoundingClientRect().top + window.scrollY - 68;
+      // Respect the smooth scroll and reduced-motion rules in index.css.
+      window.scrollTo({top, behavior: 'auto'});
     };
 
+    let active = true;
+    document.fonts.ready.then(() => {
+      if (active && window.location.hash === '#contacto') scrollToHash();
+    });
     const frame = window.requestAnimationFrame(scrollToHash);
     window.addEventListener('hashchange', scrollToHash);
+    window.addEventListener('load', scrollToHash, {once: true});
     return () => {
+      active = false;
       window.cancelAnimationFrame(frame);
       window.removeEventListener('hashchange', scrollToHash);
+      window.removeEventListener('load', scrollToHash);
     };
   }, []);
 
@@ -220,7 +239,7 @@ function App() {
             <p className="hero-lead">Diseño estrategias institucionales, construyo aplicaciones y desarrollo programas de formación adaptados al trabajo de cada organización.</p>
             <div className="hero-actions">
               <a className="button primary" href="mailto:jose@ariaslombardero.es?subject=Solicitud%20de%20propuesta%20formativa%20sobre%20IA">Solicitar una propuesta formativa <ArrowRight size={18} /></a>
-              <button className="button secondary video-trigger" type="button" ref={videoTriggerRef} onClick={() => setVideoOpen(true)}><Play size={18} /> Ver vídeo de presentación</button>
+              <button className="button secondary video-trigger" type="button" ref={videoTriggerRef} onClick={() => setVideoOpen('profile')}><Play size={18} /> Ver vídeo de presentación</button>
               <a className="hero-text-link" href="/cv.html">Trayectoria profesional <ArrowRight size={16} /></a>
             </div>
           </div>
@@ -244,6 +263,12 @@ function App() {
               <a className="button novagob-button" href={NOVAGOB_WINNERS_URL} target="_blank" rel="noreferrer">
                 Ver el resultado oficial <ExternalLink size={17} aria-hidden="true" />
               </a>
+              <a className="news-link" href="https://novagob.org/ganadores-premios-novagob-excelencia-2026" target="_blank" rel="noreferrer">Leer la noticia en NovaGob <ExternalLink size={16} /></a>
+            </div>
+            <div className="votes">
+              <span><strong>610</strong> votos de la comunidad</span>
+              <span><strong>43,6 %</strong> de los votos de la categoría</span>
+              <a href="https://premios.novagob.org/acta-resultados-premios-novagob-2026.pdf#page=10" target="_blank" rel="noreferrer">Ver acta oficial <ExternalLink size={16} /></a>
             </div>
           </div>
         </section>
@@ -288,21 +313,21 @@ function App() {
                 <div><strong>8 + 9</strong><span>Aplicaciones y asistentes en funcionamiento</span></div>
                 <div><strong>66</strong><span>Municipios de menos de 20.000 habitantes</span></div>
               </div>
-              <section className="case-international" aria-labelledby="mencia-oecd-title">
-                <h3 id="mencia-oecd-title">MencIA, seleccionada para su publicación en el Observatorio de Políticas de IA de la OCDE</h3>
-                <p>La estrategia de inteligencia artificial de la Diputación Provincial de Lugo ha sido seleccionada tras su presentación a la convocatoria internacional <a href="https://oecd.ai/en/wonk/call-ai-in-gov" target="_blank" rel="noopener noreferrer">«Governing with Artificial Intelligence»</a> de la OCDE.</p>
-                <p>OECD.AI es su Observatorio de Políticas de Inteligencia Artificial: una plataforma de conocimiento sobre IA que incluye el Policy Navigator, donde pueden consultarse políticas e iniciativas de distintos países y organizaciones. MencIA forma parte de este repositorio internacional.</p>
-                <div className="case-international-links">
-                  <a href="https://oecd.ai/en/dashboards/policy-initiatives/mencia-sovereign-ai-strategy-for-territorial-cohesion-subnational-lugo" target="_blank" rel="noopener noreferrer">Ver ficha de MencIA en OECD.AI <ExternalLink size={16} /></a>
-                  <a href="https://oecd.ai/en/dashboards/overview" target="_blank" rel="noopener noreferrer">Explorar el observatorio <ExternalLink size={16} /></a>
-                </div>
-              </section>
               <a className="button primary" href="/casos/mencia.html">Examinar el caso <ArrowRight size={18} /></a>
             </div>
-            <a className="case-visual" href="/casos/mencia.html" aria-label="Abrir el caso MencIA">
-              <img src="/img/apps/landing-mencia.jpg" alt="Vista del portal institucional MencIA" loading="lazy" />
-              <span>Del marco estratégico a las herramientas y la formación</span>
-            </a>
+            <button type="button" className="case-visual" ref={menciaTriggerRef} onClick={() => setVideoOpen('mencia')} aria-haspopup="dialog">
+              <img src="/img/apps/mencia-viaje-2030.png" width={1920} height={1080} alt="" loading="lazy" />
+              <span><Play size={18} aria-hidden="true" /> Ver vídeo · MencIA. Un viaje a 2030</span>
+            </button>
+            <section className="case-international" aria-labelledby="mencia-oecd-title">
+              <h3 id="mencia-oecd-title">MencIA, seleccionada para su publicación en el Observatorio de Políticas de IA de la OCDE</h3>
+              <p>La estrategia de inteligencia artificial de la Diputación Provincial de Lugo ha sido seleccionada tras su presentación a la convocatoria internacional <a href="https://oecd.ai/en/wonk/call-ai-in-gov" target="_blank" rel="noopener noreferrer">«Governing with Artificial Intelligence»</a> de la OCDE.</p>
+              <p>OECD.AI es su Observatorio de Políticas de Inteligencia Artificial: una plataforma de conocimiento sobre IA que incluye el Policy Navigator, donde pueden consultarse políticas e iniciativas de distintos países y organizaciones. MencIA forma parte de este repositorio internacional.</p>
+              <div className="case-international-links">
+                <a href="https://oecd.ai/en/dashboards/policy-initiatives/mencia-sovereign-ai-strategy-for-territorial-cohesion-subnational-lugo" target="_blank" rel="noopener noreferrer">Ver ficha de MencIA en OECD.AI <ExternalLink size={16} /></a>
+                <a href="https://oecd.ai/en/dashboards/overview" target="_blank" rel="noopener noreferrer">Explorar el observatorio <ExternalLink size={16} /></a>
+              </div>
+            </section>
           </div>
         </section>
 
@@ -310,12 +335,14 @@ function App() {
           <div className="section-inner">
             <div className="section-heading">
               <div><p className="kicker dark-kicker">Actividad como ponente</p><h2>Congresos y webinars</h2></div>
-              <p>Intervenciones sobre inteligencia artificial, innovación y Administración pública, con acceso a las presentaciones y grabaciones disponibles.</p>
+              <a className="talks-link" href="/congresos-webinars.html">Ver todas las intervenciones <ArrowRight size={17} /></a>
             </div>
             <div className="talk-preview-grid">
               {talks.map((talk) => (
                 <article className="talk-preview" key={talk.title}>
-                  <img src={talk.image} alt={`Participación en ${talk.title}`} loading="lazy" />
+                  <button className="zoom-photo" type="button" data-photo={talk.image} aria-label={`Ampliar imagen: ${talk.title}`}>
+                    <img src={talk.image.replace('/congresos/', '/congresos/miniaturas/').replace('.jpg', '.webp')} srcSet={`${talk.image} 2x`} alt={`Participación en ${talk.title}`} loading="lazy" />
+                  </button>
                   <div className="talk-preview-copy">
                     <span className="talk-badge">{talk.badge}</span>
                     <p>{talk.meta}</p>
@@ -330,23 +357,37 @@ function App() {
                 </article>
               ))}
             </div>
-            <a className="talks-link" href="/congresos-webinars.html">Ver todos los congresos, jornadas y webinars <ArrowRight size={17} /></a>
           </div>
         </section>
 
         <section className="section dark-section" id="proyectos">
           <div className="section-inner">
             <div className="section-heading">
-              <div><p className="kicker">Trabajo seleccionado</p><h2>Proyectos, aplicaciones y recursos seleccionados</h2></div>
-              <p>Una muestra breve de servicios basados en datos, recursos educativos sobre IA, automatización pública y prototipos que usan IA para tareas concretas.</p>
+              <div><p className="kicker">Trabajo seleccionado</p><h2>Aplicaciones y recursos</h2></div>
+              <a className="text-link" href="/aplicaciones/">Consultar el catálogo <ArrowRight size={17} /></a>
             </div>
             <div className="project-grid">
-              {projects.map((project) => (
+              {projects.map((project) => {
+                const playing = preview === project.demo;
+                const label = `${playing ? 'Detener' : 'Ver'} demostración de ${project.title}`;
+                const stop = () => setPreview(current => current === project.demo ? null : current);
+                return (
                 <article className="project-card" key={project.title}>
-                  <div className="project-media"><img src={project.image} alt={`Vista de ${project.title}`} loading="lazy" /></div>
+                  <button type="button" className="project-media" aria-label={label} title={label}
+                    onPointerEnter={event => {
+                      if (event.pointerType === 'mouse' && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+                        setPreview(project.demo);
+                      }
+                    }}
+                    onPointerLeave={event => { if (event.pointerType === 'mouse') stop(); }}
+                    onClick={() => playing ? stop() : setPreview(project.demo)}
+                    onBlur={stop}
+                    onKeyDown={event => { if (event.key === 'Escape') stop(); }}>
+                    <img src={project.image} alt="" loading="lazy" />
+                    {playing && <video src={project.demo} muted playsInline autoPlay onEnded={stop} onError={stop} />}
+                    <span aria-hidden="true">{playing ? <X size={20} /> : <Play size={19} />}</span>
+                  </button>
                   <div className="project-content">
-                    <span className="content-label built">Recurso desarrollado</span>
-                    <p className="project-type">{project.type}</p>
                     <h3>{project.title}</h3>
                     <p>{project.description}</p>
                     <div className="project-links">
@@ -357,20 +398,27 @@ function App() {
                     </div>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
-            <a className="text-link" href="/aplicaciones/">Consultar el catálogo de aplicaciones <ArrowRight size={17} /></a>
           </div>
         </section>
 
         <section className="training-feature" id="formacion">
-          <div className="training-overlay" aria-hidden="true" />
           <div className="training-content">
-            <span className="content-label delivered">Formación acreditada</span>
             <p className="kicker">Formación en IA para el sector público</p>
             <h2>Programas adaptados al trabajo de cada organización</h2>
             <p>Diseño e imparto talleres, cursos e itinerarios para perfiles administrativos, técnicos, jurídicos y directivos. Los programas combinan contenidos, práctica, evaluación y recursos propios.</p>
             <div className="training-actions"><a className="button training-button" href="/formacion/programas.html">Ver programas <ArrowRight size={18} /></a><a className="training-link" href="/formacion/caso-gestion-local.html"><Users size={18} /> Experiencia impartida</a></div>
+          </div>
+          <div className="course-samples">
+            <p className="kicker">Curso impartido · 30 h</p>
+            <h3>Inteligencia artificial aplicada a la gestión local</h3>
+            <div role="group" aria-label="Muestras del curso">
+              <button type="button" aria-pressed={!trivial} onClick={() => setTrivial(false)}>Rosco de IA</button>
+              <button type="button" aria-pressed={trivial} onClick={() => setTrivial(true)}>Trivial de IA pública</button>
+            </div>
+            <img src={`/formacion/assets/img/${trivial ? 'trivial' : 'rosco'}-ia.webp`} loading="lazy" alt={trivial ? 'Tablero del Trivial de IA pública' : 'Rosco del diccionario interactivo de IA'} />
           </div>
         </section>
 
@@ -414,7 +462,7 @@ function App() {
           onMouseDown={(event) => { if (event.target === event.currentTarget) closeVideo(); }}
           onKeyDown={(event) => {
             if (event.key !== 'Tab') return;
-            const focusable = Array.from(event.currentTarget.querySelectorAll('button, iframe')) as HTMLElement[];
+            const focusable = Array.from(event.currentTarget.querySelectorAll('button, iframe, a')) as HTMLElement[];
             if (!focusable.length) return;
             const first = focusable[0];
             const last = focusable[focusable.length - 1];
@@ -428,8 +476,9 @@ function App() {
           }}
         >
           <div className="video-modal-panel">
-            <div className="video-modal-header"><div><span>Vídeo de presentación</span><h2 id="presentation-video-title">Jose Antonio Arias Lombardero</h2></div><button type="button" ref={videoCloseRef} onClick={closeVideo} aria-label="Cerrar vídeo"><X size={22} /></button></div>
-            <div className="video-frame"><iframe src="https://player.vimeo.com/video/1188057315?dnt=1&title=0&byline=0&portrait=0&autoplay=1" title="Vídeo de presentación de Jose Antonio Arias Lombardero" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen /></div>
+            <div className="video-modal-header"><div><span>Vídeo de presentación</span><h2 id="presentation-video-title">{videoTitle}</h2></div><button type="button" ref={videoCloseRef} onClick={closeVideo} aria-label="Cerrar vídeo"><X size={22} /></button></div>
+            <div className="video-frame"><iframe src={isMencia ? 'https://player.vimeo.com/video/1253549001?h=73fc000870&dnt=1&autoplay=1' : 'https://player.vimeo.com/video/1188057315?dnt=1&title=0&byline=0&portrait=0&autoplay=1'} title={videoTitle} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen /></div>
+            {isMencia && <a className="vimeo-direct" href="https://vimeo.com/1253549001" target="_blank" rel="noopener">Abrir en Vimeo ↗</a>}
           </div>
         </div>
       )}

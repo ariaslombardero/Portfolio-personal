@@ -37,27 +37,42 @@ programFilters.forEach((button) => {
   });
 });
 
-const consultationForm = document.getElementById('consultation-form');
+const gallery = document.querySelector('.case-hero-proof');
+if (gallery) {
+  const games = [...document.querySelectorAll('.gamepic')];
+  const samples = [
+    ...games.map(image => [image.src, image.alt]),
+    ...Array.from(document.querySelectorAll('.video-card'), card => [
+      card.querySelector('video').poster, 'Tutorial de ' + card.querySelector('h3').textContent,
+    ]),
+  ];
+  let current = 0;
+  gallery.querySelectorAll('[data-step]').forEach(button => {
+    button.addEventListener('click', () => {
+      current = (current + Number(button.dataset.step) + samples.length) % samples.length;
+      const [source, label] = samples[current];
+      const image = gallery.querySelector('img');
+      image.src = source;
+      image.alt = label;
+      gallery.querySelector('span').textContent = (current + 1) + ' / ' + samples.length + ' · ' + label;
+    });
+  });
 
-if (consultationForm) {
-  consultationForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const data = new FormData(consultationForm);
-    const need = String(data.get('necesidad') || '').trim() || 'No indicada todavía';
-    const body = [
-      'Hola, Jose Antonio:',
-      '',
-      'Me gustaría consultar una posible propuesta de formación en inteligencia artificial con este punto de partida:',
-      '',
-      `Destinatarios: ${data.get('audiencia')}`,
-      `Objetivo: ${data.get('objetivo')}`,
-      `Duración disponible: ${data.get('duracion')}`,
-      `Modalidad: ${data.get('modalidad')}`,
-      `Necesidad concreta: ${need}`,
-      '',
-      'Un saludo.',
-    ].join('\n');
-    const subject = 'Consulta sobre una propuesta formativa adaptada';
-    window.location.href = `mailto:jose@ariaslombardero.es?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const tabs = document.querySelectorAll('.game-options button');
+  tabs.forEach((tab, index) => tab.addEventListener('click', () => {
+    tabs.forEach(button => button.setAttribute('aria-pressed', String(button === tab)));
+    games.forEach((image, i) => { image.hidden = i !== index; });
+  }));
+
+  const flash = document.querySelector('.flash');
+  const question = flash.querySelector('b').textContent;
+  flash.addEventListener('click', () => {
+    const answer = flash.getAttribute('aria-pressed') !== 'true';
+    flash.setAttribute('aria-pressed', String(answer));
+    flash.firstElementChild.textContent = answer ? 'Gemini · Resposta' : 'Gemini · Pregunta';
+    flash.querySelector('b').textContent = answer
+      ? 'Non usar Drive real, documentos da entidade, expedientes nin datos persoais nas probas.'
+      : question;
+    flash.lastElementChild.textContent = answer ? 'Volver á pregunta ↻' : 'Ver resposta ↻';
   });
 }

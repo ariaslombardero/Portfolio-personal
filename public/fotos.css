@@ -1,0 +1,9 @@
+.zoom-photo { position: relative; display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.zoom-photo::after { content: ""; position: absolute; bottom: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; background: #0a0a0ad9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35M11 8v6M8 11h6'/%3E%3C/svg%3E") center/19px no-repeat; }
+.zoom-photo:hover::after { background-color: #2457a6; }
+.zoom-photo:focus-visible, .photo-viewer button:focus-visible { outline: 3px solid #6d9ee8; outline-offset: 3px; }
+body:has(.photo-viewer[open]) { overflow: hidden; }
+.photo-viewer { margin: auto; padding: 0; border: none; background: transparent; max-width: 96vw; max-height: 96dvh; }
+.photo-viewer::backdrop { background: rgb(0 0 0 / 92%); }
+.photo-viewer img { display: block; max-width: 96vw; max-height: calc(96dvh - 56px); object-fit: contain; }
+.photo-viewer button { display: block; width: 44px; height: 44px; margin: 5px 6px 7px auto; border: 1px solid #aaa; border-radius: 50%; color: white; background: #151515; font: 28px/1 Arial; cursor: pointer; }
