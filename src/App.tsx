@@ -136,7 +136,7 @@ function App() {
   const [videoOpen, setVideoOpen] = useState<'profile' | 'mencia' | null>(null);
   const menciaTriggerRef = useRef<HTMLButtonElement>(null);
   const isMencia = videoOpen === 'mencia';
-  const videoTitle = isMencia ? 'MencIA. Un viaje a 2030' : 'Jose Antonio Arias Lombardero';
+  const videoTitle = isMencia ? 'MencIA. Un viaje a 2030' : 'Mi trayectoria en 75 segundos';
   const videoTriggerRef = useRef<HTMLButtonElement>(null);
   const videoCloseRef = useRef<HTMLButtonElement>(null);
 
@@ -239,8 +239,8 @@ function App() {
             <p className="hero-lead">Diseño estrategias institucionales, construyo aplicaciones y desarrollo programas de formación adaptados al trabajo de cada organización.</p>
             <div className="hero-actions">
               <a className="button primary" href="mailto:jose@ariaslombardero.es?subject=Solicitud%20de%20propuesta%20formativa%20sobre%20IA">Solicitar una propuesta formativa <ArrowRight size={18} /></a>
-              <button className="button secondary video-trigger" type="button" ref={videoTriggerRef} onClick={() => setVideoOpen('profile')}><Play size={18} /> Ver vídeo de presentación</button>
-              <a className="hero-text-link" href="/cv.html">Trayectoria profesional <ArrowRight size={16} /></a>
+              <button className="button secondary video-trigger" type="button" ref={videoTriggerRef} onClick={() => setVideoOpen('profile')}><Play size={18} /> Mi trayectoria en 75 segundos</button>
+              <a className="hero-text-link" href="/cv.html">Ver CV completo <ArrowRight size={16} /></a>
             </div>
           </div>
           <div className="hero-proof" aria-label="Credenciales principales">
@@ -477,7 +477,7 @@ function App() {
         >
           <div className="video-modal-panel">
             <div className="video-modal-header"><div><span>Vídeo de presentación</span><h2 id="presentation-video-title">{videoTitle}</h2></div><button type="button" ref={videoCloseRef} onClick={closeVideo} aria-label="Cerrar vídeo"><X size={22} /></button></div>
-            <div className="video-frame"><iframe src={isMencia ? 'https://player.vimeo.com/video/1253549001?h=73fc000870&dnt=1&autoplay=1' : 'https://player.vimeo.com/video/1188057315?dnt=1&title=0&byline=0&portrait=0&autoplay=1'} title={videoTitle} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen /></div>
+            <div className="video-frame"><iframe src={isMencia ? 'https://player.vimeo.com/video/1253549001?h=73fc000870&dnt=1&autoplay=1' : 'https://player.vimeo.com/video/1213181131?dnt=1&title=0&byline=0&portrait=0&autoplay=1'} title={videoTitle} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen /></div>
             {isMencia && <a className="vimeo-direct" href="https://vimeo.com/1253549001" target="_blank" rel="noopener">Abrir en Vimeo ↗</a>}
           </div>
         </div>
