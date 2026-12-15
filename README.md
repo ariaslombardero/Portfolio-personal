@@ -8,10 +8,10 @@
 </div>
 
 <div align="center">
-  <a href="https://vimeo.com/1213181131" aria-label="Ver trayectoria en 60 segundos en Vimeo">
+  <a href="https://vimeo.com/1213181131" aria-label="Ver trayectoria en 75 segundos en Vimeo">
     <img src="public/social/video-cv60-thumbnail-1200x630.png" alt="Trayectoria en 60 segundos de Jose Antonio Arias Lombardero" width="900">
   </a>
-  <p><strong><a href="https://vimeo.com/1213181131">Ver trayectoria en 60 segundos</a></strong> · <a href="https://ariaslombardero.es/cv.html">Abrir trayectoria completa</a></p>
+  <p><strong><a href="https://vimeo.com/1213181131">Ver trayectoria en 75 segundos</a></strong> · <a href="https://ariaslombardero.es/cv.html">Abrir trayectoria completa</a></p>
 </div>
 
 Este repositorio contiene el portfolio profesional de [Jose Antonio Arias Lombardero](https://ariaslombardero.es/), centrado en inteligencia artificial aplicada al sector público, estrategia institucional, aplicaciones con IA integrada, automatización pública, datos públicos y formación.
