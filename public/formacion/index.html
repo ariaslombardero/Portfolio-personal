@@ -55,7 +55,10 @@
           <div class="actions"><a class="button light" href="programas.html">Explorar programas</a><a class="button ghost-light" href="mailto:jose@ariaslombardero.es?subject=Solicitud%20de%20propuesta%20formativa%20sobre%20IA">Solicitar propuesta</a><a class="button ghost-light" href="caso-gestion-local.html">Ver experiencia impartida</a></div>
         </div>
         <figure class="learning-proof">
-          <div class="learning-proof-main"><img src="assets/img/rosco-ia.webp" alt="Rosco de inteligencia artificial creado para una formación impartida"></div>
+          <button type="button" class="learning-proof-main training-play" aria-haspopup="dialog" aria-controls="training-video">
+            <img src="assets/img/rosco-ia.webp" alt="">
+            <span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M4 2v14l11-7z"/></svg>Conoce mi propuesta formativa <small>1:12</small></span>
+          </button>
           <div class="learning-proof-stack"><img src="assets/img/notebooklm_poster.jpg" alt="Videotutorial de NotebookLM"><img src="assets/img/trivial-ia.webp" alt="Trivial de inteligencia artificial para el repaso del curso"></div>
           <figcaption>Videotutoriales, recursos interactivos y actividades de repaso producidos para una formación impartida.</figcaption>
         </figure>
@@ -134,6 +137,10 @@
   </main>
 
   <footer class="site-footer"><div class="wrap"><span>© 2026 Jose Antonio Arias Lombardero</span><nav aria-label="Navegación del pie de página"><a href="/">Inicio</a><a href="/cv.html">Trayectoria profesional</a><a href="/#contacto">Contacto</a><a href="https://www.linkedin.com/in/ariaslombardero" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/ariaslombardero" target="_blank" rel="noopener">GitHub</a></nav></div></footer>
+  <dialog id="training-video" aria-labelledby="training-title">
+    <header><strong id="training-title">Mi propuesta formativa</strong><form method="dialog"><button aria-label="Cerrar vídeo" autofocus>×</button></form></header>
+    <iframe title="Mi propuesta formativa" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+  </dialog>
   <script src="site.js"></script>
 </body>
 </html>

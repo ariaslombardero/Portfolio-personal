@@ -1,3 +1,16 @@
+const trainingVideo = document.querySelector('#training-video');
+if (trainingVideo) {
+  const player = trainingVideo.querySelector('iframe');
+  document.querySelector('.training-play').addEventListener('click', () => {
+    trainingVideo.showModal();
+    player.src = 'https://player.vimeo.com/video/1188057315?dnt=1&title=0&byline=0&portrait=0&autoplay=1';
+  });
+  trainingVideo.addEventListener('close', () => player.removeAttribute('src'));
+  trainingVideo.addEventListener('click', event => {
+    if (event.target === trainingVideo) trainingVideo.close();
+  });
+}
+
 const menuButton = document.querySelector('.menu-button');
 const navLinks = document.querySelector('.nav-links');
 
